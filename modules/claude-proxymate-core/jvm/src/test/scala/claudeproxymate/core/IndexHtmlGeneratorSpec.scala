@@ -10,6 +10,7 @@ object IndexHtmlGeneratorSpec extends Properties {
     example("onboarding stage and its controls have their ids", testOnboardControlIds),
     example("guided tour layer shell is emitted hidden", testTourLayerShell),
     example("every guided tour target id exists in the generated HTML", testTourTargetsExist),
+    example("getting-started animation shows the current models", testOnboardModels),
     example("no getting-started screenshot is referenced", testNoScreenshotReferences),
     example("proxy cmd copy button has the ProxyCmdCopyBtn id", testProxyCmdCopyBtnId),
     example("proxy clear button has the ProxyClearBtn id", testProxyClearBtnId),
@@ -133,6 +134,15 @@ object IndexHtmlGeneratorSpec extends Properties {
         Result
           .assert(rendered.contains(s"""id="${step.targetId}""""))
           .log(s"tour target `id=\"${step.targetId}\"` missing from generated HTML")
+      }
+    )
+
+  def testOnboardModels: Result =
+    Result.all(
+      List("claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5").map { model =>
+        Result
+          .assert(rendered.contains(s"""<div class="gs-app-model">$model</div>"""))
+          .log(s"`$model` missing from the getting-started animation")
       }
     )
 
